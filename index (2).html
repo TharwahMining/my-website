@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ثروة | الصفحة الرئيسية</title>
+
+  <!-- Cairo font -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --yellow:#FFD700;          /* color-yellow-50 */
+      --yellow-strong:#F0C237;   /* strong yellow used in design */
+      --shadow-stroke:#053D54;   /* bottom stroke color */
+      --white:#FFF;
+      --text:#1D1D1F;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Cairo", system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--white);
+      background:#000;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero{
+      position:relative;
+      min-height:100vh;
+      background:url('hero-bg.jpg') center/cover no-repeat;
+      display:flex;
+      flex-direction:column;
+    }
+
+    /* vignette for better contrast (subtle, like mock) */
+    .hero::after{
+      content:"";
+      position:absolute; inset:0;
+      background: radial-gradient(120% 120% at 30% 60%, rgba(0,0,0,0) 0%, rgba(0,0,0,.18) 40%, rgba(0,0,0,.60) 100%);
+      pointer-events:none;
+    }
+
+    /* ---------- NAV (exact layout: login left, links center, brand right) ---------- */
+    .nav{
+      position:relative;
+      z-index:3;
+      display:grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items:center;
+      height:115px;
+      padding:0 104px;
+      backdrop-filter: blur(6.09px);
+      -webkit-backdrop-filter: blur(6.09px);
+      background: rgba(0,0,0,0.18);
+    }
+
+    .nav .brand{
+      justify-self:end;
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+    .brand .ar{
+      font-size:24px;
+      font-weight:700;
+      letter-spacing:2.4px;
+    }
+    .logo-en{
+      display:inline-flex;
+      align-items:flex-end;
+      gap:6px;
+      transform: translateY(1px);
+    }
+    .logo-en .ltr{
+      font-size:24px;
+      font-weight:700;
+      line-height:1;
+      letter-spacing:.24px;
+      color:var(--white);
+    }
+    .ico{ display:inline-block; flex:0 0 auto }
+
+    .nav .links{
+      justify-self:center;
+      display:flex;
+      gap:40px;
+      align-items:center;
+      font-weight:700;
+      font-size:18px;
+    }
+    .nav a{ color:var(--white); text-decoration:none }
+
+    .nav .login{
+      justify-self:start;
+    }
+
+    /* ---------- Buttons (exact radii/padding/stroke) ---------- */
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8.12px;
+      padding:8.12px 24.359px;
+      border-radius:59.274px;
+      border:none;
+      cursor:pointer;
+      text-decoration:none;
+      font-weight:800;
+      text-transform:uppercase;
+      transition: transform .08s ease, filter .15s ease;
+      white-space:nowrap;
+    }
+    .btn:active{ transform:translateY(1px) }
+
+    .btn-login{
+      background:var(--yellow-strong);
+      color:var(--white);
+      border-bottom:4.06px solid var(--shadow-stroke);
+      box-shadow:0 4px 4px rgba(244,237,89,0.25);
+      font-size:20px;
+      line-height:normal;
+    }
+
+    .btn-cta{
+      background:var(--yellow);
+      color:var(--text);
+      border-bottom:4.06px solid var(--shadow-stroke);
+      font-size:24.359px;
+      line-height:normal;
+    }
+
+    /* ---------- HERO CONTENT (match pixel widths) ---------- */
+    .hero-inner{
+      position:relative;
+      z-index:2;
+      flex:1;
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+      padding:40px 104px;
+    }
+
+    .content{
+      width:545.988px;
+      display:flex;
+      flex-direction:column;
+      align-items:flex-end;
+      gap:16px;
+      text-align:right;
+    }
+
+    h1{
+      margin:0;
+      width:545.988px;
+      color:#F0C237;
+      text-align:right;
+      font-weight:800;
+      font-size:32px;
+      line-height:160%; /* 51.2px */
+      letter-spacing:-0.64px;
+    }
+
+    .lead{
+      margin:0;
+      width:507.988px;
+      color:var(--white);
+      opacity:.96;
+      text-align:right;
+      font-size:24px;
+      font-weight:400;
+      line-height:160%; /* 38.4px */
+      letter-spacing:-0.48px;
+    }
+
+    .cta-wrap{
+      display:inline-flex;
+      margin-top:4px;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1024px){
+      .nav{ padding:0 24px; grid-template-columns: 1fr auto 1fr; }
+      .hero-inner{ padding:32px 24px }
+      .content{ width:min(560px, 90vw) }
+      h1{ width:auto; font-size:28px }
+      .lead{ width:auto; font-size:18px }
+      .btn-cta{ font-size:20px }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav">
+      <!-- Left: Login button -->
+      <div class="login">
+        <a class="btn btn-login" href="#login">تسجيل دخول</a>
+      </div>
+
+      <!-- Center: links -->
+      <div class="links">
+        <a href="#home">الصفحة الرئيسية</a>
+        <a href="#courses">الدورات التدريبية</a>
+        <a href="#vr">استكشف VR</a>
+      </div>
+
+      <!-- Right: brand (ثـروة + Tharwah as letters/icons) -->
+      <div class="brand">
+        <span class="ar">ثـروة</span>
+        <div class="logo-en" aria-label="Tharwah">
+          <!-- Hammer icon as the letter T -->
+          <svg class="ico hammer" xmlns="http://www.w3.org/2000/svg" width="22" height="24" viewBox="0 0 22 24" fill="none" role="img">
+            <path d="M8.1783 0.656335C8.29992 0.534132 8.46498 0.465413 8.63725 0.46525L13.1926 0.457932C13.3573 0.458077 13.516 0.520909 13.6366 0.63375C13.7571 0.746591 13.8306 0.90104 13.8422 1.06593C17.1788 1.71594 19.9807 3.465 21.5063 5.84548C21.585 5.96841 21.6204 6.11419 21.6069 6.2595C21.5933 6.40482 21.5316 6.54131 21.4316 6.64715C21.3316 6.75299 21.1991 6.82208 21.0552 6.84339C20.9114 6.86469 20.7644 6.83698 20.6379 6.76467C18.7414 5.68036 16.4206 4.90363 13.8562 4.56541L13.8566 4.7C13.8571 4.87308 13.7891 5.03916 13.6675 5.16172C13.546 5.28429 13.3808 5.3533 13.2083 5.3536L12.5582 5.35582L12.5752 10.2512C12.7477 10.251 12.9133 10.3195 13.0357 10.4417C13.158 10.5639 13.2271 10.7298 13.2277 10.9029L13.2709 23.3067C13.2714 23.4798 13.2034 23.6459 13.0819 23.7684C12.9603 23.891 12.7951 23.96 12.6226 23.9603L9.36933 23.9654C9.19684 23.9656 9.03121 23.8971 8.90884 23.7749C8.78647 23.6527 8.71738 23.4868 8.71677 23.3137L8.67362 10.9099C8.67309 10.7368 8.74108 10.5707 8.86264 10.4482C8.9842 10.3256 9.14938 10.2566 9.32187 10.2563L9.30492 5.36092L8.65451 5.36187C8.56897 5.36201 8.48422 5.34523 8.40509 5.31248C8.32596 5.27973 8.25402 5.23165 8.19337 5.171C8.13273 5.11035 8.08458 5.03832 8.05168 4.95903C8.01878 4.87974 8.00177 4.79474 8.00163 4.70891L8.00125 4.57432C5.44035 4.92074 3.12525 5.70486 1.2361 6.7951C1.1101 6.86781 0.963375 6.896 0.819363 6.87517C0.67535 6.85435 0.542358 6.78571 0.441629 6.68022C0.340901 6.57473 0.278247 6.43847 0.263677 6.29321C0.249107 6.14796 0.283462 6.00208 0.361252 5.87889C1.86932 3.4948 4.65915 1.73582 7.99108 1.07389C8.0015 0.916885 8.06779 0.767786 8.1783 0.656335Z" fill="white"/>
+          </svg>
+          <span class="ltr">h</span>
+          <!-- Hat as 'a' -->
+          <svg class="ico hat" xmlns="http://www.w3.org/2000/svg" width="21" height="13" viewBox="0 0 21 13" fill="none" role="img">
+            <path d="M8.53602 7.00449L7.66602 1.31449C9.61786 0.693836 11.7142 0.693836 13.666 1.31449L12.796 7.00449C12.726 7.49449 12.296 7.85449 11.796 7.85449H9.52602C9.28657 7.8548 9.05495 7.76919 8.87328 7.6132C8.69161 7.45722 8.57193 7.24123 8.53602 7.00449ZM20.666 10.8545C20.666 10.0645 20.196 9.35449 19.466 9.02449C18.985 6.71221 17.6219 4.67835 15.666 3.35449L13.906 8.19449C13.766 8.59449 13.386 8.85449 12.966 8.85449H8.36602C7.94602 8.85449 7.56602 8.59449 7.42602 8.19449L5.66602 3.35449C3.7138 4.67749 2.35143 6.70671 1.86602 9.01449C1.13602 9.35449 0.666016 10.0545 0.666016 10.8545L7.11602 12.6945C7.47602 12.7945 7.84602 12.8545 8.21602 12.8545H13.096C13.466 12.8545 13.836 12.7945 14.196 12.6945L20.666 10.8545Z" fill="white"/>
+          </svg>
+          <span class="ltr">r</span><span class="ltr">w</span><span class="ltr">a</span><span class="ltr">h</span>
+        </div>
+      </div>
+    </nav>
+
+    <div class="hero-inner">
+      <div class="content">
+        <h1>تعلّم التعدين بأسلوب المستقبل!</h1>
+        <p class="lead">
+          منصة ثروة تُمكّنك من استكشاف عالم التعدين عبر التدريب التفاعلي،
+          والمحاكاة بالواقع الافتراضي، لتبني مهاراتك وفق رؤية 2030.
+        </p>
+        <div class="cta-wrap">
+          <a class="btn btn-cta" href="#learn">تعلّم الآن</a>
+        </div>
+      </div>
+    </div>
+  </header>
+</body>
+</html>
